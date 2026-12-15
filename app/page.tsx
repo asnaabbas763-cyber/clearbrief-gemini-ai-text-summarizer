@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 const MAX_CHARACTERS = 12000;
 
@@ -71,10 +72,10 @@ export default function Home() {
   return (
     <main className="page-shell">
       <nav className="topbar">
-        <a className="brand" href="/">
+        <Link className="brand" href="/">
           <span className="brand-mark">C</span>
           <span>ClearBrief</span>
-        </a>
+       </Link>
         <span className="top-note">AI-powered writing tool</span>
       </nav>
 
