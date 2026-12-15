@@ -19,6 +19,7 @@ ClearBrief is an AI-powered text summarization web application that converts len
 
 ## How It Works
 Users enter text into the application and click the Generate Summary button. The text is sent to the Next.js backend API route, which communicates with the Google Gemini API. The generated summary is streamed back and displayed in the application.
+Demo link: https://clearbrief-gemini-ai-text-summarize-ruby.vercel.app/
 
 ## Project Purpose
 The purpose of ClearBrief is to make reading and understanding lengthy content easier by providing quick, clear, and meaningful summaries.
