@@ -23,7 +23,9 @@ export async function POST(request: NextRequest) {
 
     if (text.length > MAX_CHARACTERS) {
       return NextResponse.json(
-        { error: `Text must be ${MAX_CHARACTERS.toLocaleString()} characters or fewer.` },
+        {
+          error: `Text must be ${MAX_CHARACTERS.toLocaleString()} characters or fewer.`,
+        },
         { status: 400 }
       );
     }
@@ -75,9 +77,11 @@ export async function POST(request: NextRequest) {
           }
         );
 
+        // Return quota errors immediately without retrying.
         if (
           geminiResponse.ok ||
-          ![429, 500, 502, 503, 504].includes(geminiResponse.status)
+          geminiResponse.status === 429 ||
+          ![500, 502, 503, 504].includes(geminiResponse.status)
         ) {
           break;
         }
